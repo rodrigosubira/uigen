@@ -185,7 +185,7 @@ test("applies correct CSS classes based on loading state", () => {
 
   let submitButton = screen.getByRole("button");
   expect(submitButton.className).toContain("disabled:opacity-40");
-  expect(submitButton.className).toContain("hover:bg-blue-50");
+  expect(submitButton.className).toContain("hover:bg-blue-950");
 
   rerender(
     <MessageInput
@@ -224,7 +224,7 @@ test("applies pulse animation to send icon when loading", () => {
   );
 
   sendIcon = screen.getByRole("button").querySelector("svg");
-  expect(sendIcon?.getAttribute("class")).toContain("text-neutral-300");
+  expect(sendIcon?.getAttribute("class")).toContain("text-muted-foreground");
 });
 
 test("textarea has correct styling classes", () => {

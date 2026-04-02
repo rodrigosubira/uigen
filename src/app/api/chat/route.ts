@@ -6,19 +6,22 @@ import { buildFileManagerTool } from "@/lib/tools/file-manager";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { getLanguageModel } from "@/lib/provider";
-import { generationPrompt } from "@/lib/prompts/generation";
+import { generationPrompt, planModePrompt } from "@/lib/prompts/generation";
 
 export async function POST(req: Request) {
   const {
     messages,
     files,
     projectId,
-  }: { messages: any[]; files: Record<string, FileNode>; projectId?: string } =
+    planMode,
+  }: { messages: any[]; files: Record<string, FileNode>; projectId?: string; planMode?: boolean } =
     await req.json();
+
+  const systemPrompt = planMode ? generationPrompt + planModePrompt : generationPrompt;
 
   messages.unshift({
     role: "system",
-    content: generationPrompt,
+    content: systemPrompt,
     providerOptions: {
       anthropic: { cacheControl: { type: "ephemeral" } },
     },

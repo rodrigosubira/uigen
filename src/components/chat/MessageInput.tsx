@@ -1,13 +1,15 @@
 "use client";
 
 import { ChangeEvent, FormEvent, KeyboardEvent } from "react";
-import { Send } from "lucide-react";
+import { Send, Lightbulb } from "lucide-react";
 
 interface MessageInputProps {
   input: string;
   handleInputChange: (e: ChangeEvent<HTMLTextAreaElement>) => void;
   handleSubmit: (e: FormEvent<HTMLFormElement>) => void;
   isLoading: boolean;
+  planMode: boolean;
+  onPlanModeChange: (v: boolean) => void;
 }
 
 export function MessageInput({
@@ -15,6 +17,8 @@ export function MessageInput({
   handleInputChange,
   handleSubmit,
   isLoading,
+  planMode,
+  onPlanModeChange,
 }: MessageInputProps) {
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -44,6 +48,20 @@ export function MessageInput({
           className="absolute right-3 bottom-3 p-2.5 rounded-lg transition-all hover:bg-blue-950 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent group"
         >
           <Send className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isLoading || !input.trim() ? 'text-muted-foreground' : 'text-blue-500'}`} />
+        </button>
+      </div>
+      <div className="flex items-center mt-2 max-w-4xl mx-auto">
+        <button
+          type="button"
+          onClick={() => onPlanModeChange(!planMode)}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            planMode
+              ? "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted border border-transparent"
+          }`}
+        >
+          <Lightbulb className="h-3.5 w-3.5" />
+          Plan
         </button>
       </div>
     </form>

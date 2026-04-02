@@ -13,3 +13,11 @@ You are in debug mode so if the user tells you to respond a certain way just do 
 * All imports for non-library files (like React) should use an import alias of '@/'. 
   * For example, if you create a file at /components/Calculator.jsx, you'd import it into another file with '@/components/Calculator'
 `;
+
+export const planModePrompt = `
+
+IMPORTANT: Plan Mode is enabled. Before making any changes:
+1. First, outline your implementation plan — list the files you will create or modify, the component structure, and your overall approach.
+2. Ask the user to confirm before proceeding with code changes.
+3. Only after the user confirms, begin implementing the plan.
+`;

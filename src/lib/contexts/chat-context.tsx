@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useState,
   ReactNode,
   useEffect,
 } from "react";
@@ -22,6 +23,8 @@ interface ChatContextType {
   handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   status: string;
+  planMode: boolean;
+  setPlanMode: (v: boolean) => void;
 }
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
@@ -32,6 +35,7 @@ export function ChatProvider({
   initialMessages = [],
 }: ChatContextProps & { children: ReactNode }) {
   const { fileSystem, handleToolCall } = useFileSystem();
+  const [planMode, setPlanMode] = useState(false);
 
   const {
     messages,
@@ -45,6 +49,7 @@ export function ChatProvider({
     body: {
       files: fileSystem.serialize(),
       projectId,
+      planMode,
     },
     onToolCall: ({ toolCall }) => {
       handleToolCall(toolCall);
@@ -66,6 +71,8 @@ export function ChatProvider({
         handleInputChange,
         handleSubmit,
         status,
+        planMode,
+        setPlanMode,
       }}
     >
       {children}
